@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Bug Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f4f8;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #263b63;
+            text-align: center;
+        }
+
+        input, textarea, select, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            background: #263b63;
+            color: white;
+            border: none;
+            border-radius: 6px;
+        }
+
+        .bug {
+            background: #eef1f7;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Mini Bug Tracker</h1>
+    <p>Report and track software problems.</p>
+
+    <h3>Report a Bug</h3>
+
+    <form id="bugForm">
+
+        <input id="title" type="text"
+        placeholder="Bug title" required>
+
+        <textarea id="description"
+        placeholder="Describe the problem" required></textarea>
+
+        <select id="priority">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+
+        <button type="submit">Submit Bug</button>
+
+    </form>
+
+    <h3>Reported Bugs</h3>
+
+    <div id="bugList">
+        No bugs reported yet.
+    </div>
+
+</div>
+
+<script>
+    const form = document.getElementById("bugForm");
+    const bugList = document.getElementById("bugList");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const title = document.getElementById("title").value;
+        const description = document.getElementById("description").value;
+        const priority = document.getElementById("priority").value;
+
+        const bug = document.createElement("div");
+        bug.className = "bug";
+
+        const heading = document.createElement("h4");
+        heading.textContent = title;
+
+        const details = document.createElement("p");
+        details.textContent = description;
+
+        const level = document.createElement("p");
+        level.textContent = "Priority: " + priority;
+
+        const status = document.createElement("p");
+        status.textContent = "Status: Open";
+
+        bug.append(heading, details, level, status);
+
+        if (bugList.textContent === "No bugs reported yet.") {
+            bugList.textContent = "";
+        }
+
+        bugList.appendChild(bug);
+        form.reset();
+      
+    });
+</script>
+
+</body>
+</html>
